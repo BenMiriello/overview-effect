@@ -7,8 +7,8 @@
       "cwd": "client",
       "expose": true,
       "label": "Globe",
-      "setup": "npm ci",
-      "start": "sh -c '[ -f /tmp/dist/index.html ] || { NODE_OPTIONS=--max-old-space-size=1536 node_modules/.bin/vite build --configLoader runner --base \"${WORKSHOP_PROXY_BASE:-/}\" --outDir /tmp/dist.new --emptyOutDir && mv /tmp/dist.new /tmp/dist; } && exec node_modules/.bin/vite preview --configLoader runner --base \"${WORKSHOP_PROXY_BASE:-/}\" --outDir /tmp/dist --host 0.0.0.0 --port \"$PORT\" --strictPort'",
+      "setup": "mkdir -p workshop-build.local && chmod 0777 workshop-build.local",
+      "start": "K=$( { echo \"$WORKSHOP_PROXY_BASE\"; cat package-lock.json index.html vite.config.ts tailwind.config.js tsconfig*.json; find src/ -type f -print0 | sort -z | xargs -0 cat; } | sha1sum | cut -c1-12); D=/tmp/dist-$K; [ -w workshop-build.local ] && D=workshop-build.local/$K; [ -f $D/index.html ] || { NODE_OPTIONS=--max-old-space-size=1536 node_modules/.bin/vite build --configLoader runner --base \"${WORKSHOP_PROXY_BASE:-/}\" --outDir $D.new --emptyOutDir && mv $D.new $D; } && { [ ! -w workshop-build.local ] || find workshop-build.local -mindepth 1 -maxdepth 1 ! -name $K -exec rm -r {} +; } && exec node_modules/.bin/vite preview --configLoader runner --base \"${WORKSHOP_PROXY_BASE:-/}\" --outDir $D --host 0.0.0.0 --port \"$PORT\" --strictPort",
       "depends_on": [
         "server"
       ],
@@ -18,13 +18,14 @@
       "limits": {
         "memory": "2g"
       },
-      "ready_timeout": 900
+      "ready_timeout": 900,
+      "preflight": "mkdir -p workshop-build.local && chmod 0777 workshop-build.local"
     },
     {
       "name": "server",
       "cwd": "server",
       "dockerfile": "Dockerfile",
-      "start": "node server.js",
+      "start": "[ -s cache/blitzortung-handshake.json ] || printf %s \"$OE_FEED_HANDSHAKE\" > cache/blitzortung-handshake.json; exec node server.js",
       "health": "/api/hotspot",
       "env": {
         "OE_ARCHIVE_MAX_AGE_DAYS": "7",
@@ -32,7 +33,8 @@
         "OE_RAIN_TILES_CACHE_MB": "512",
         "HOME": "/tmp",
         "XDG_CONFIG_HOME": "/tmp/.chromium",
-        "XDG_CACHE_HOME": "/tmp/.chromium"
+        "XDG_CACHE_HOME": "/tmp/.chromium",
+        "OE_FEED_HANDSHAKE": "{\"url\":\"wss://ws8.blitzortung.org/\",\"sentFrames\":[{\"opcode\":\"text\",\"data\":\"{\\\"a\\\":111}\",\"afterReceived\":0}],\"headers\":{\"Origin\":\"https://map.blitzortung.org\",\"User-Agent\":\"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.7922.34 Safari/537.36\"},\"protocols\":[],\"origin\":\"https://map.blitzortung.org\",\"learnedAt\":\"2027-01-01T18:05:34.311Z\"}"
       },
       "preflight": "mkdir -p cache && chmod 0777 cache",
       "setup": "mkdir -p cache && chmod 0777 cache",
