@@ -24,7 +24,10 @@
       "env": {
         "OE_ARCHIVE_MAX_AGE_DAYS": "7",
         "OE_CLOUD_TILES_CACHE_MB": "2048",
-        "OE_RAIN_TILES_CACHE_MB": "512"
+        "OE_RAIN_TILES_CACHE_MB": "512",
+        "HOME": "/tmp",
+        "XDG_CONFIG_HOME": "/tmp/.chromium",
+        "XDG_CACHE_HOME": "/tmp/.chromium"
       },
       "preflight": "mkdir -p cache && chmod 0777 cache",
       "setup": "mkdir -p cache && chmod 0777 cache",
