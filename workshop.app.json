@@ -1,5 +1,6 @@
 {
   "name": "Overview effect",
+  "update": "replace",
   "services": [
     {
       "name": "client",
@@ -7,13 +8,17 @@
       "expose": true,
       "label": "Globe",
       "setup": "npm ci",
-      "start": "npx vite --host 0.0.0.0 --port \"$PORT\" --strictPort --base \"${WORKSHOP_PROXY_BASE:-/}\"",
+      "start": "sh -c '[ -f /tmp/dist/index.html ] || { NODE_OPTIONS=--max-old-space-size=1536 node_modules/.bin/vite build --configLoader runner --base \"${WORKSHOP_PROXY_BASE:-/}\" --outDir /tmp/dist.new --emptyOutDir && mv /tmp/dist.new /tmp/dist; } && exec node_modules/.bin/vite preview --configLoader runner --base \"${WORKSHOP_PROXY_BASE:-/}\" --outDir /tmp/dist --host 0.0.0.0 --port \"$PORT\" --strictPort'",
       "depends_on": [
         "server"
       ],
       "env": {
         "OE_RELAY_TARGET": "${server.url}"
-      }
+      },
+      "limits": {
+        "memory": "2g"
+      },
+      "ready_timeout": 900
     },
     {
       "name": "server",
