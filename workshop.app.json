@@ -4,8 +4,16 @@
     {
       "name": "client",
       "cwd": "client",
+      "expose": true,
+      "label": "Globe",
       "setup": "npm ci",
-      "start": "OE_RELAY_TARGET=\"$SERVER_URL\" npx vite --host 0.0.0.0 --port \"$PORT\" --strictPort --base \"${WORKSHOP_PROXY_BASE:-/}\""
+      "start": "npx vite --host 0.0.0.0 --port \"$PORT\" --strictPort --base \"${WORKSHOP_PROXY_BASE:-/}\"",
+      "depends_on": [
+        "server"
+      ],
+      "env": {
+        "OE_RELAY_TARGET": "${server.url}"
+      }
     },
     {
       "name": "server",
@@ -14,7 +22,14 @@
       "start": "node server.js",
       "health": "/api/hotspot",
       "env": {
-        "OE_ARCHIVE_MAX_AGE_DAYS": "7"
+        "OE_ARCHIVE_MAX_AGE_DAYS": "7",
+        "OE_CLOUD_TILES_CACHE_MB": "2048",
+        "OE_RAIN_TILES_CACHE_MB": "512"
+      },
+      "preflight": "mkdir -p cache && chmod 0777 cache",
+      "setup": "mkdir -p cache && chmod 0777 cache",
+      "limits": {
+        "memory": "2g"
       }
     }
   ],
