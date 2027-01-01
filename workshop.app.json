@@ -23,7 +23,9 @@
       "health": "/api/hotspot",
       "env": {
         "OE_ARCHIVE_MAX_AGE_DAYS": "7"
-      }
+      },
+      "preflight": "mkdir -p cache && chmod 0777 cache",
+      "setup": "mkdir -p cache && chmod 0777 cache"
     }
   ],
   "test": "cd client && npm test && cd ../server && npm test",
