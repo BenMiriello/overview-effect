@@ -35,5 +35,9 @@
       "title": "Weather archive, strike history and downloaded sources",
       "path": "server/cache"
     }
-  ]
+  ],
+  "sources": {
+    "client": "https://github.com/BenMiriello/overview-client",
+    "server": "https://github.com/BenMiriello/overview-server"
+  }
 }
