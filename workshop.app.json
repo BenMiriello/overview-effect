@@ -1,0 +1,39 @@
+{
+  "name": "Overview effect",
+  "services": [
+    {
+      "name": "client",
+      "cwd": "client",
+      "setup": "npm ci",
+      "start": "OE_RELAY_TARGET=\"$SERVER_URL\" npx vite --host 0.0.0.0 --port \"$PORT\" --strictPort --base \"${WORKSHOP_PROXY_BASE:-/}\""
+    },
+    {
+      "name": "server",
+      "cwd": "server",
+      "dockerfile": "Dockerfile",
+      "start": "node server.js",
+      "health": "/api/hotspot",
+      "env": {
+        "OE_ARCHIVE_MAX_AGE_DAYS": "7"
+      }
+    }
+  ],
+  "test": "cd client && npm test && cd ../server && npm test",
+  "checks": [
+    {
+      "name": "client types",
+      "command": "cd client && npx --no-install tsc -b"
+    },
+    {
+      "name": "client layout",
+      "command": "cd client && node scripts/check-layout.mjs"
+    }
+  ],
+  "data": [
+    {
+      "name": "server-cache",
+      "title": "Weather archive, strike history and downloaded sources",
+      "path": "server/cache"
+    }
+  ]
+}
