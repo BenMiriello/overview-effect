@@ -1,5 +1,103 @@
 {
   "version": 2,
-  "tasks": [],
-  "export_sha": "584a3a1268c99ef99b39887515738eaf5c90b82fe81e2c18917fdda6af1ebba6"
+  "tasks": [
+    {
+      "id": "c53cde1510c444bc97f1928672c90220",
+      "title": "Build the first working screen for Overview effect",
+      "body": "Done when: The operator has said what the app should do, and opening Overview effect shows a working screen of its own instead of the Dashboard.",
+      "status": "todo",
+      "assignee": "operator",
+      "parent": null,
+      "priority": 0,
+      "depends_on": [],
+      "relates_to": [],
+      "labels": [],
+      "working_chats": [],
+      "landed_sha": null,
+      "evidence": [
+        {
+          "kind": "related-from",
+          "ref": "39184eec716746619bf08a92dd19ccbe",
+          "ts": "2027-01-01T17:06:09+00:00",
+          "actor": "system"
+        }
+      ],
+      "comments": [],
+      "events": [],
+      "source": {
+        "kind": "chat",
+        "ref": "fa9c9e6d2220f4631d5664eaae30968a"
+      },
+      "provenance": "687fe1f11fd8a3b94986f5a0f88aafa59b99bafa754143bc31323e597a075986",
+      "discovered_from": null,
+      "effort": null,
+      "execution": null,
+      "type": null,
+      "triage": null,
+      "scoped_by": "agent:chat",
+      "sync": null,
+      "external_refs": [],
+      "created": "2027-01-01T17:02:57+00:00",
+      "updated": "2027-01-01T17:06:09+00:00",
+      "owner": "operator"
+    },
+    {
+      "id": "39184eec716746619bf08a92dd19ccbe",
+      "title": "Connect Overview effect's existing screen so it opens as an app",
+      "body": "Done when: Opening Overview effect shows its already built screen running inside Workshop, without a rebuild of the app, and the operator has been told why it was missing and what the earlier chats left undone.",
+      "status": "doing",
+      "assignee": "operator",
+      "parent": null,
+      "priority": 0,
+      "depends_on": [],
+      "relates_to": [],
+      "labels": [],
+      "working_chats": [
+        "8d43910cd7064048a0396b1cccc88153"
+      ],
+      "landed_sha": null,
+      "evidence": [
+        {
+          "kind": "related-to",
+          "ref": "c53cde1510c444bc97f1928672c90220",
+          "ts": "2027-01-01T17:06:09+00:00",
+          "actor": "system"
+        },
+        {
+          "kind": "chat",
+          "ref": "8d43910cd7064048a0396b1cccc88153",
+          "ts": "2027-01-01T17:06:19+00:00",
+          "actor": "user"
+        }
+      ],
+      "comments": [],
+      "events": [
+        {
+          "at": "2027-01-01T17:06:19+00:00",
+          "actor": "user",
+          "verb": "changed",
+          "field": "status",
+          "old": "todo",
+          "new": "doing"
+        }
+      ],
+      "source": {
+        "kind": "chat",
+        "ref": "fa9c9e6d2220f4631d5664eaae30968a"
+      },
+      "provenance": "a2a53c907fa0da5e58bd49e01f12807555490b29d45d6ad984a4bcc392f19d26",
+      "discovered_from": "c53cde1510c444bc97f1928672c90220",
+      "effort": null,
+      "execution": null,
+      "type": null,
+      "triage": null,
+      "scoped_by": "agent:chat",
+      "sync": null,
+      "external_refs": [],
+      "created": "2027-01-01T17:06:09+00:00",
+      "updated": "2027-01-01T17:06:19+00:00",
+      "owner": "operator"
+    }
+  ],
+  "export_sha": "f13bf199b0661517ae0004d43b489e5f0763391b67e711084a4273756e6950b7"
 }
