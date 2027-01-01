@@ -4,8 +4,16 @@
     {
       "name": "client",
       "cwd": "client",
+      "expose": true,
+      "label": "Globe",
       "setup": "npm ci",
-      "start": "OE_RELAY_TARGET=\"$SERVER_URL\" npx vite --host 0.0.0.0 --port \"$PORT\" --strictPort --base \"${WORKSHOP_PROXY_BASE:-/}\""
+      "start": "npx vite --host 0.0.0.0 --port \"$PORT\" --strictPort --base \"${WORKSHOP_PROXY_BASE:-/}\"",
+      "depends_on": [
+        "server"
+      ],
+      "env": {
+        "OE_RELAY_TARGET": "${server.url}"
+      }
     },
     {
       "name": "server",
